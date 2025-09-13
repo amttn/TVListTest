@@ -1,27 +1,58 @@
-import React from 'react';
-import { FlatList, ListRenderItem } from 'react-native';
+import React, { useState, useCallback } from 'react';
+import { FlatList, ListRenderItem, Dimensions } from 'react-native';
 import { styles } from './styles';
 import { generateDefaultData } from './dataGenerator';
 import { CustomFlatListProps, ListItemData } from '../types';
 import { FLATLIST_CONFIG, RAIL_CONFIG } from '../constants';
 import { Rail } from '../components';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
+import tvNormalize from '../utils/tvNormalize';
 
 'use memo';
 
 const defaultData: ListItemData[] = generateDefaultData();
+const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 const CustomFlatList: React.FC<CustomFlatListProps> = ({ 
   data = defaultData, 
   onRailItemPress
 }) => {
   const { flatListRef } = useSmoothScroll();
-  const renderItem: ListRenderItem<ListItemData> = ({ item }) => (
+  const [focusedRailIndex, setFocusedRailIndex] = useState<number | null>(null);
+  
+  // Calculate rail height based on orientation
+  const getRailHeight = (orientation: 'portrait' | 'landscape') => {
+    const titleHeight = tvNormalize(38); // lineHeight from Rail title
+    const marginBetweenTitleAndRail = tvNormalize(14);
+    const itemHeight = orientation === 'portrait' ? tvNormalize(344) : tvNormalize(231);
+    const railBottomMargin = tvNormalize(20);
+    
+    return titleHeight + marginBetweenTitleAndRail + itemHeight + railBottomMargin;
+  };
+
+  // Handle rail focus and scroll to center
+  const handleRailFocus = useCallback((railIndex: number, orientation: 'portrait' | 'landscape') => {
+    setFocusedRailIndex(railIndex);
+    
+    if (flatListRef.current) {
+      const railHeight = getRailHeight(orientation);
+      const offset = railIndex * railHeight;
+      const centerOffset = offset - (SCREEN_HEIGHT / 2) + (railHeight / 2);
+      
+      flatListRef.current.scrollToOffset({
+        offset: Math.max(0, centerOffset),
+        animated: true,
+      });
+    }
+  }, [flatListRef]);
+
+  const renderItem: ListRenderItem<ListItemData> = ({ item, index }) => (
     <Rail
       title={item.title}
       items={item.railItems}
       orientation={item.orientation}
       onItemPress={(railItem, railTitle) => onRailItemPress?.(railItem, railTitle)}
+      onRailFocus={() => handleRailFocus(index, item.orientation)}
     />
   );
 
@@ -29,7 +60,7 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
     <FlatList
       ref={flatListRef}
       data={data}
-      scrollEnabled={true}
+      scrollEnabled={false}
       renderItem={renderItem}
       keyExtractor={(item) => item.id}
       style={styles.container}
