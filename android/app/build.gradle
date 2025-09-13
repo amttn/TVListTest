@@ -92,17 +92,24 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('tvlisttest-release-key.keystore')
+            storePassword 'tvlisttest123'
+            keyAlias 'tvlisttest-key-alias'
+            keyPassword 'tvlisttest123'
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Using our custom release keystore for production builds
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // Enable shrinking, obfuscation, and optimization for release builds
+            shrinkResources enableProguardInReleaseBuilds
         }
     }
 }

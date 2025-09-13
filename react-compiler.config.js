@@ -11,7 +11,7 @@ const ReactCompilerConfig = {
   panicThreshold: 'all_errors',
   
   // Enable validation in development
-  enableValidation: __DEV__,
+  enableValidation: process.env.NODE_ENV === 'development',
   
   // Target environment
   target: '18',
