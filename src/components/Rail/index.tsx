@@ -13,7 +13,6 @@ const Rail: React.FC<RailProps> = ({
   items,
   orientation,
   onItemPress,
-  onRailFocus,
 }) => {
   const [focusedItemId, setFocusedItemId] = useState<string | null>(null);
   const { scrollViewRef } = useSmoothScroll();
@@ -30,8 +29,6 @@ const Rail: React.FC<RailProps> = ({
 
   const handleItemFocus = (itemId: string) => {
     setFocusedItemId(itemId);
-    // Notify parent FlatList that this rail has focus
-    onRailFocus?.();
   };
 
   const handleItemBlur = () => {

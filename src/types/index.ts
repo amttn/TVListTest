@@ -30,7 +30,6 @@ export interface RailProps {
   items: RailItem[];
   orientation: RailOrientation;
   onItemPress: (item: RailItem, railTitle: string) => void;
-  onRailFocus?: () => void;
 }
 
 export interface CustomFlatListProps {
