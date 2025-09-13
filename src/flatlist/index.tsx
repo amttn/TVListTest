@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { FlatList, ListRenderItem, Dimensions } from 'react-native';
+import { FlatList, ListRenderItem } from 'react-native';
 import { styles } from './styles';
 import { generateDefaultData } from './dataGenerator';
 import { CustomFlatListProps, ListItemData } from '../types';
@@ -11,7 +11,6 @@ import tvNormalize from '../utils/tvNormalize';
 'use memo';
 
 const defaultData: ListItemData[] = generateDefaultData();
-const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 const CustomFlatList: React.FC<CustomFlatListProps> = ({ 
   data = defaultData, 
@@ -60,15 +59,6 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
         });
       } catch (error) {
         console.warn('ScrollToIndex failed:', error);
-        // Fallback to scrollToOffset if scrollToIndex fails
-        const railHeight = getRailHeight(orientation);
-        const offset = railIndex * railHeight;
-        const centerOffset = offset - (SCREEN_HEIGHT / 2) + (railHeight / 2);
-        
-        flatListRef.current.scrollToOffset({
-          offset: Math.max(0, centerOffset),
-          animated: true,
-        });
       }
     }
   }, [flatListRef, data.length]);
