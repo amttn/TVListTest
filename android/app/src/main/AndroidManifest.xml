@@ -1,27 +1,71 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Standard permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- TV-specific permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Declare this app is designed for TV -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true" />
+    
+    <!-- Declare that this app uses the TV's remote control -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    
+    <!-- Declare that this app doesn't require camera -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    
+    <!-- Declare that this app doesn't require microphone -->
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+    
+    <!-- Declare that this app doesn't require telephony -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
 
     <application
       android:name=".MainApplication"
       android:label="@string/app_name"
       android:icon="@mipmap/ic_launcher"
       android:roundIcon="@mipmap/ic_launcher_round"
+      android:banner="@drawable/tv_banner"
       android:allowBackup="false"
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="${usesCleartextTraffic}"
-      android:supportsRtl="true">
+      android:supportsRtl="true"
+      android:hardwareAccelerated="true"
+      android:largeHeap="true">
+      
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"
         android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
         android:launchMode="singleTask"
         android:windowSoftInputMode="adjustResize"
+        android:screenOrientation="landscape"
         android:exported="true">
+        
+        <!-- Main launcher intent for mobile devices -->
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
+        
+        <!-- Leanback launcher intent for Android TV -->
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent-filter>
+        
       </activity>
     </application>
 </manifest>
