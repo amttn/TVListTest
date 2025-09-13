@@ -30,21 +30,48 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
     return titleHeight + marginBetweenTitleAndRail + itemHeight + railBottomMargin;
   };
 
-  // Handle rail focus and scroll to center
+  // Get item layout for FlatList optimization and scrollToIndex
+  const getItemLayout = useCallback((data: ListItemData[] | null | undefined, index: number) => {
+    if (!data || !data[index]) {
+      return { length: 0, offset: 0, index };
+    }
+    
+    const item = data[index];
+    const railHeight = getRailHeight(item.orientation);
+    const offset = index * railHeight;
+    
+    return {
+      length: railHeight,
+      offset,
+      index,
+    };
+  }, []);
+
+  // Handle rail focus and scroll to center using scrollToIndex
   const handleRailFocus = useCallback((railIndex: number, orientation: 'portrait' | 'landscape') => {
     setFocusedRailIndex(railIndex);
     
-    if (flatListRef.current) {
-      const railHeight = getRailHeight(orientation);
-      const offset = railIndex * railHeight;
-      const centerOffset = offset - (SCREEN_HEIGHT / 2) + (railHeight / 2);
-      
-      flatListRef.current.scrollToOffset({
-        offset: Math.max(0, centerOffset),
-        animated: true,
-      });
+    if (flatListRef.current && railIndex >= 0 && railIndex < data.length) {
+      try {
+        flatListRef.current.scrollToIndex({
+          index: railIndex,
+          animated: true,
+          viewPosition: 0.5, // Center the item vertically (0.5 = middle of screen)
+        });
+      } catch (error) {
+        console.warn('ScrollToIndex failed:', error);
+        // Fallback to scrollToOffset if scrollToIndex fails
+        const railHeight = getRailHeight(orientation);
+        const offset = railIndex * railHeight;
+        const centerOffset = offset - (SCREEN_HEIGHT / 2) + (railHeight / 2);
+        
+        flatListRef.current.scrollToOffset({
+          offset: Math.max(0, centerOffset),
+          animated: true,
+        });
+      }
     }
-  }, [flatListRef]);
+  }, [flatListRef, data.length]);
 
   const renderItem: ListRenderItem<ListItemData> = ({ item, index }) => (
     <Rail
@@ -63,6 +90,7 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
       scrollEnabled={false}
       renderItem={renderItem}
       keyExtractor={(item) => item.id}
+      getItemLayout={getItemLayout}
       style={styles.container}
       showsVerticalScrollIndicator={false}
       // Performance optimizations for large datasets
