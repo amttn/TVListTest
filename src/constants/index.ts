@@ -18,3 +18,10 @@ export const RAIL_CONFIG = {
   ITEMS_PER_RAIL: 20,
   TOTAL_RAILS: 500,
 } as const;
+
+// FlashList Configuration
+export const FLASHLIST_CONFIG = {
+  DRAW_DISTANCE: 250, // Distance to render items outside viewport
+  DECELERATION_RATE: 0.95, // Slower deceleration for smoother feel
+  SCROLL_EVENT_THROTTLE: 16, // 60fps scroll events
+} as const;

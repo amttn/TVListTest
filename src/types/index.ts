@@ -36,3 +36,8 @@ export interface CustomFlatListProps {
   data?: ListItemData[];
   onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
 }
+
+export interface CustomFlashListProps {
+  data?: ListItemData[];
+  onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
+}

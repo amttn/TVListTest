@@ -26,7 +26,7 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
   return (
     <FlatList
       data={data}
-      scrollEnabled={false}
+      scrollEnabled={true}
       renderItem={renderItem}
       keyExtractor={(item) => item.id}
       style={styles.container}
