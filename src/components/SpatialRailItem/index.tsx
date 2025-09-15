@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationNode } from 'react-tv-space-navigation';
 import { SpatialRailItemProps } from '../../types';

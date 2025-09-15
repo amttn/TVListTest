@@ -84,9 +84,8 @@ export const generateDefaultData = (): ListItemData[] => {
   
   for (let i = 1; i <= SPATIAL_CONFIG.TOTAL_RAILS; i++) {
     const categoryIndex = (i - 1) % categories.length;
-    // Pattern: 3 landscape rails, then 2 portrait rails (5-rail cycle)
-    const cyclePosition = (i - 1) % 5;
-    const orientation: RailOrientation = cyclePosition < 3 ? 'landscape' : 'portrait';
+    // All rails use landscape orientation
+    const orientation: RailOrientation = 'portrait';
     
     data.push({
       id: `spatial-rail-${i}`,
