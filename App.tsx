@@ -10,8 +10,6 @@ import { StatusBar, StyleSheet, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import CustomSpatialNavigation from './src/spatial';
 import { RailItem } from './src/types';
-import { useKeyPressDebouncer } from './src/hooks/useKeyPressDebouncer';
-// Configure remote control for react-tv-space-navigation
 import './src/remote-control/configureRemoteControl';
 
 function App() {
@@ -26,12 +24,6 @@ function App() {
 }
 
 function AppContent() {
-  // Initialize key press debouncer optimized for spatial navigation
-  useKeyPressDebouncer({
-    upDownDebounceTimeInMs: 200,    // Fast response for vertical navigation
-    leftRightDebounceTimeInMs: 100, // Very responsive for horizontal navigation
-  });
-
   const handleRailItemPress = (railItem: RailItem, railTitle: string) => {
     console.log(`[SPATIAL] Pressed ${railItem.title} from ${railTitle}`);
   };
