@@ -30,8 +30,6 @@ const SpatialRailItem: React.FC<SpatialRailItemProps> = ({
         <View
           style={[
             isLandscape ? styles.containerLandscape : styles.container,
-            isFirst && styles.first,
-            isLast && styles.last,
             isFocused && styles.focused,
           ]}
         >

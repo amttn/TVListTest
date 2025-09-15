@@ -11,12 +11,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'relative',
   },
-  first: {
-    // No special margin for first item in AstroGO
-  },
-  last: {
-    // No special margin for last item in AstroGO
-  },
   focused: {
     // Enhanced focus with scale and elevation
     transform: [{ scale: 1.05 }],
