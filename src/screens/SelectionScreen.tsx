@@ -92,6 +92,12 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onSelect }) => {
             ]}
             onPress={() => handlePress(impl.id)}
             onFocus={() => handleFocus(index)}
+            onBlur={() => {}}
+            focusable={true}
+            accessible={true}
+            accessibilityRole="button"
+            accessibilityLabel={`Select ${impl.title}`}
+            accessibilityHint={impl.description}
           >
             <View style={styles.optionHeader}>
               <Text style={styles.optionTitle}>{impl.title}</Text>
@@ -111,9 +117,6 @@ const SelectionScreen: React.FC<SelectionScreenProps> = ({ onSelect }) => {
               ))}
             </View>
             
-            {focusedIndex === index && (
-              <View style={styles.focusOverlay} />
-            )}
           </Pressable>
         ))}
       </View>
@@ -162,7 +165,9 @@ const styles = StyleSheet.create({
   },
   optionFocused: {
     borderColor: '#4CAF50',
+    borderWidth: tvNormalize(3),
     backgroundColor: '#1e1e1e',
+    transform: [{ scale: 1.02 }],
   },
   optionPressed: {
     opacity: 0.8,
@@ -224,7 +229,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     borderWidth: tvNormalize(3),
-    borderColor: '#4CAF50',
+    borderColor: 'transparent',
     borderRadius: tvNormalize(12),
     pointerEvents: 'none',
   },

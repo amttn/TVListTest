@@ -1,16 +1,14 @@
 package com.tvlisttest
 
+import android.os.Bundle
 import android.view.KeyEvent
+import com.tvlisttest.keyPressDebouncer.KeyPressDebounce
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 class MainActivity : ReactActivity() {
-
-  // Key debouncing properties
-  private var lastKeyTime = 0L
-  private val debounceDelayMs = 300L
 
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule
@@ -25,19 +23,51 @@ class MainActivity : ReactActivity() {
   override fun createReactActivityDelegate(): ReactActivityDelegate =
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
-  /**
-   * Override onKeyDown to implement simple key debouncing with 300ms delay
-   */
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(null)
+  }
+
   override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-    val currentTime = System.currentTimeMillis()
-    
-    // If not enough time has passed since last key, ignore this one
-    if (currentTime - lastKeyTime < debounceDelayMs) {
-      return true // Consume the event without processing
+    val upDownDebounceTimeInMs = KeyPressDebounce.getUpDownDebounceTimeInMs()
+    val leftRightDebounceTimeInMs = KeyPressDebounce.getLeftRightDebounceTimeInMs()
+
+    val keyDownTime = event?.downTime ?: 0
+    val currentEventTime = event?.eventTime ?: 0
+    val lastKeyEventTime = KeyPressDebounce.getLastKeyEventTime()
+    val keyDownDuration: Long = currentEventTime - lastKeyEventTime
+
+    if (
+        upDownDebounceTimeInMs > 0 &&
+            (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN)
+    ) {
+        if (keyDownDuration > upDownDebounceTimeInMs) {
+            KeyPressDebounce.setLastKeyEventTime(currentEventTime)
+            return super.onKeyDown(keyCode, event)
+        } else {
+            return true
+        }
     }
-    
-    // Update last key time and process the event
-    lastKeyTime = currentTime
+
+    if (
+        leftRightDebounceTimeInMs > 0 &&
+            (keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)
+    ) {
+        if (keyDownDuration > leftRightDebounceTimeInMs) {
+            KeyPressDebounce.setLastKeyEventTime(currentEventTime)
+            return super.onKeyDown(keyCode, event)
+        } else {
+            return true
+        }
+    }
+
     return super.onKeyDown(keyCode, event)
+  }
+
+  override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+    return super.onKeyUp(keyCode, event)
+  }
+
+  override fun onKeyMultiple(keyCode: Int, repeatCount: Int, event: KeyEvent?): Boolean {
+    return super.onKeyMultiple(keyCode, repeatCount, event)
   }
 }
