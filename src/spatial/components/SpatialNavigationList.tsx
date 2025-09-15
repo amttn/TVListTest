@@ -28,11 +28,11 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = ({
   );
 
   return (
-    <View style={styles.container}>
+    <View style={styles.listContainer}>
       <SpatialNavigationVirtualizedList
         data={data}
         renderItem={renderItem}
-        style={styles.scrollView}
+        style={styles.list}
         orientation="vertical"
         scrollDuration={SPATIAL_CONFIG.SCROLL_DURATION}
         itemSize={itemSizeCalculator}

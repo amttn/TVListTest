@@ -26,7 +26,11 @@ export const styles = StyleSheet.create({
     color: '#CCCCCC',
     lineHeight: tvNormalize(24),
   },
-  scrollView: {
+  list: {
+    width: screenDimensions.width,
+    height: screenDimensions.height,
+  },
+  listContainer: {
     width: screenDimensions.width,
     height: screenDimensions.height,
   },
