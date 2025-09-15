@@ -25,3 +25,13 @@ export const FLASHLIST_CONFIG = {
   DECELERATION_RATE: 0.95, // Slower deceleration for smoother feel
   SCROLL_EVENT_THROTTLE: 16, // 60fps scroll events
 } as const;
+
+// Spatial Navigation Configuration
+export const SPATIAL_CONFIG = {
+  SCROLL_DURATION: 300, // Animation duration for spatial navigation scrolling
+  OFFSET_FROM_START: tvNormalize(120), // Offset to keep focused item visible (matches paddingLeft)
+  FOCUS_ANIMATION_DURATION: 200, // Duration for focus animations
+  BORDER_WIDTH: tvNormalize(3), // Focus border width
+  BORDER_RADIUS: tvNormalize(12), // Focus border radius
+  TOTAL_RAILS: 50, // Number of rails for spatial navigation
+} as const;

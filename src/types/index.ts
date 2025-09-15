@@ -41,3 +41,27 @@ export interface CustomFlashListProps {
   data?: ListItemData[];
   onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
 }
+
+export interface CustomSpatialNavProps {
+  data?: ListItemData[];
+  onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
+}
+
+export interface SpatialRailProps {
+  title: string;
+  items: RailItem[];
+  orientation: RailOrientation;
+  railIndex: number;
+  isFirstRail: boolean;
+  isLastRail: boolean;
+  onItemPress: (item: RailItem, railTitle: string) => void;
+}
+
+export interface SpatialRailItemProps {
+  item: RailItem;
+  index: number;
+  orientation: RailOrientation;
+  isFirst: boolean;
+  isLast: boolean;
+  onPress: (item: RailItem) => void;
+}

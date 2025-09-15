@@ -4,7 +4,6 @@ import FastImage from '@d11/react-native-fast-image';
 import { RailProps, RailItem as RailItemType } from '../../types';
 import RailItem from '../RailItem';
 import { styles } from './styles';
-import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 
 'use memo';
 
@@ -15,7 +14,6 @@ const Rail: React.FC<RailProps> = ({
   onItemPress,
 }) => {
   const [focusedItemId, setFocusedItemId] = useState<string | null>(null);
-  const { scrollViewRef } = useSmoothScroll();
 
   // Preload images for better performance
   useEffect(() => {
@@ -39,7 +37,6 @@ const Rail: React.FC<RailProps> = ({
     <View style={styles.container}>
       <Text style={styles.title}>{title}</Text>
       <ScrollView 
-        ref={scrollViewRef}
         horizontal 
         showsHorizontalScrollIndicator={false}
         style={styles.scrollView}

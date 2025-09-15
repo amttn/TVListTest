@@ -16,7 +16,8 @@
     "react": "19.1.0",
     "react-native": "0.81.4",
     "react-native-keyevent": "^0.3.2",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-safe-area-context": "^5.5.2",
+    "react-tv-space-navigation": "6.0.0-beta1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
