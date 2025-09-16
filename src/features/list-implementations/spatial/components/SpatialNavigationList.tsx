@@ -4,7 +4,7 @@ import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
 import { ListItemData, RailItem } from '../../shared/types/listTypes';
 import { SPATIAL_CONFIG } from '../../../../shared/constants';
 import { itemSizeCalculator } from '../utils/itemSizeCalculator';
-import RailRenderer from './RailRenderer';
+import SpatialRail from './SpatialRail';
 import { styles } from './styles';
 
 'use memo';
@@ -18,14 +18,22 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo((
   data,
   onRailItemPress,
 }) => {
-  const renderItem = useCallback(({ item, index }: { item: unknown; index: number }) => (
-    <RailRenderer
-      item={item}
-      index={index}
-      data={data}
-      onRailItemPress={onRailItemPress}
-    />
-  ), [data, onRailItemPress]);
+  const handleItemPress = useCallback((railItem: RailItem, railTitle: string) => {
+    onRailItemPress?.(railItem, railTitle);
+  }, [onRailItemPress]);
+
+  const renderItem = useCallback(({ item }: { item: unknown; index: number }) => {
+    const railData = item as ListItemData;
+    
+    return (
+      <SpatialRail
+        title={railData.title}
+        items={railData.railItems}
+        orientation={railData.orientation}
+        onItemPress={handleItemPress}
+      />
+    );
+  }, [handleItemPress]);
 
   return (
     <View style={styles.listContainer}>

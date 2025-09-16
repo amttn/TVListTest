@@ -20,7 +20,6 @@ Applied React.memo to all major components to prevent unnecessary re-renders:
 - `SpatialRail`
 - `RailItemList` 
 - `SpatialRailItem`
-- `RailRenderer`
 - `CustomSpatialNavigation`
 
 ### 3. **useCallback Optimization**

@@ -10,10 +10,7 @@ import { styles } from './styles';
 
 const SpatialRailItem: React.FC<SpatialRailItemProps> = React.memo(({
   item,
-  index,
   orientation,
-  isFirst,
-  isLast,
   onPress,
 }) => {
   const isLandscape = orientation === 'landscape';

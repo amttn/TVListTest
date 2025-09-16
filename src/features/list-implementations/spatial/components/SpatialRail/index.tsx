@@ -11,9 +11,6 @@ const SpatialRail: React.FC<SpatialRailProps> = React.memo(({
   title,
   items,
   orientation,
-  railIndex,
-  isFirstRail,
-  isLastRail,
   onItemPress,
 }) => {
   // Preload images for better performance

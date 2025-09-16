@@ -22,16 +22,13 @@ const RailItemList: React.FC<RailItemListProps> = React.memo(({
 }) => {
   const itemSizeCalculator = useMemo(() => getItemSizeCalculator(orientation), [orientation]);
 
-  const renderItem = useCallback(({ item, index }: { item: RailItem; index: number }) => (
+  const renderItem = useCallback(({ item }: { item: RailItem; index: number }) => (
     <SpatialRailItem
       item={item}
-      index={index}
       orientation={orientation}
-      isFirst={index === 0}
-      isLast={index === items.length - 1}
       onPress={onItemPress}
     />
-  ), [orientation, items.length, onItemPress]);
+  ), [orientation, onItemPress]);
 
   return (
     <View style={styles.listContainer}>
