@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { RailItem } from '../../../../shared/types/listTypes';
 
 interface FocusHandlersConfig {
@@ -11,18 +12,17 @@ interface FocusHandlersConfig {
  * @returns Object with focus, blur, and press handlers
  */
 export const useFocusHandlers = ({ item, onPress }: FocusHandlersConfig) => {
-  const handlePress = () => {
-    console.log(`[SPATIAL RAIL ITEM] Pressed: ${item.title}`);
+  const handlePress = useCallback(() => {
     onPress(item);
-  };
+  }, [item, onPress]);
 
-  const handleFocus = () => {
-    console.log(`[SPATIAL RAIL ITEM] Focused: ${item.title}`);
-  };
+  const handleFocus = useCallback(() => {
+    // Focus handling logic can be added here if needed
+  }, []);
 
-  const handleBlur = () => {
-    console.log(`[SPATIAL RAIL ITEM] Blurred: ${item.title}`);
-  };
+  const handleBlur = useCallback(() => {
+    // Blur handling logic can be added here if needed
+  }, []);
 
   return {
     handlePress,

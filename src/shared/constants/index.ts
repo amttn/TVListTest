@@ -28,10 +28,14 @@ export const FLASHLIST_CONFIG = {
 
 // Spatial Navigation Configuration
 export const SPATIAL_CONFIG = {
-  SCROLL_DURATION: 300, // Animation duration for spatial navigation scrolling
+  SCROLL_DURATION: 250, // Faster animation duration for spatial navigation scrolling
   OFFSET_FROM_START: tvNormalize(120), // Offset to keep focused item visible (matches paddingLeft)
-  FOCUS_ANIMATION_DURATION: 200, // Duration for focus animations
+  FOCUS_ANIMATION_DURATION: 150, // Faster focus animations
   BORDER_WIDTH: tvNormalize(3), // Focus border width
   BORDER_RADIUS: tvNormalize(12), // Focus border radius
   TOTAL_RAILS: 50, // Number of rails for spatial navigation
+  // Performance optimizations
+  MAX_VISIBLE_RAILS: 15, // Maximum rails to render at once
+  MAX_VISIBLE_ITEMS_PER_RAIL: 10, // Maximum items per rail to render
+  PRELOAD_IMAGES_COUNT: 5, // Number of images to preload per rail
 } as const;

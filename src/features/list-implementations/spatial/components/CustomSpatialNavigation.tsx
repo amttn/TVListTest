@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { generateSpatialData } from '../data/dataGenerator';
 import { CustomSpatialNavProps } from '../../shared/types/listTypes';
 import SpatialNavigationProvider from '../providers/SpatialNavigationProvider';
@@ -7,12 +7,13 @@ import { useKeyPressDebouncer } from '../../../../shared/hooks/useKeyPressDeboun
 
 'use memo';
 
-const defaultData = generateSpatialData();
-
-const CustomSpatialNavigation: React.FC<CustomSpatialNavProps> = ({
-  data = defaultData,
+const CustomSpatialNavigation: React.FC<CustomSpatialNavProps> = React.memo(({
+  data,
   onRailItemPress
 }) => {
+  // Memoize default data generation to avoid regenerating on every render
+  const defaultData = useMemo(() => generateSpatialData(), []);
+  const spatialData = data || defaultData;
 
   useKeyPressDebouncer({
     debounceTimeInMs: 100,
@@ -21,11 +22,11 @@ const CustomSpatialNavigation: React.FC<CustomSpatialNavProps> = ({
   return (
     <SpatialNavigationProvider>
       <SpatialNavigationList
-        data={data}
+        data={spatialData}
         onRailItemPress={onRailItemPress}
       />
     </SpatialNavigationProvider>
   );
-};
+});
 
 export default CustomSpatialNavigation;

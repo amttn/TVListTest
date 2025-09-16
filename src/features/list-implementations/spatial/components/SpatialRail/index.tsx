@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { SpatialRailProps, RailItem as RailItemType } from '../../../shared/types/listTypes';
 import { RailTitle, RailItemList } from './components';
@@ -7,7 +7,7 @@ import { styles } from './styles';
 
 'use memo';
 
-const SpatialRail: React.FC<SpatialRailProps> = ({
+const SpatialRail: React.FC<SpatialRailProps> = React.memo(({
   title,
   items,
   orientation,
@@ -19,10 +19,9 @@ const SpatialRail: React.FC<SpatialRailProps> = ({
   // Preload images for better performance
   useImagePreloader(items);
 
-  const handleItemPress = (item: RailItemType) => {
-    console.log(`[SPATIAL RAIL] Item pressed in ${title}: ${item.title}`);
+  const handleItemPress = useCallback((item: RailItemType) => {
     onItemPress(item, title);
-  };
+  }, [onItemPress, title]);
 
   return (
     <View style={styles.container}>
@@ -34,6 +33,6 @@ const SpatialRail: React.FC<SpatialRailProps> = ({
       />
     </View>
   );
-};
+});
 
 export default SpatialRail;

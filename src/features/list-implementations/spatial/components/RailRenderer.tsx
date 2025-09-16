@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { ListItemData, RailItem } from '../../shared/types/listTypes';
 import SpatialRail from './SpatialRail';
 
@@ -11,7 +11,7 @@ interface RailRendererProps {
   onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
 }
 
-const RailRenderer: React.FC<RailRendererProps> = ({
+const RailRenderer: React.FC<RailRendererProps> = React.memo(({
   item,
   index,
   data,
@@ -19,10 +19,9 @@ const RailRenderer: React.FC<RailRendererProps> = ({
 }) => {
   const railData = item as ListItemData;
 
-  const handleItemPress = (railItem: RailItem, railTitle: string) => {
-    console.log(`[SPATIAL RAIL] Item pressed: ${railItem.title} from ${railTitle}`);
+  const handleItemPress = useCallback((railItem: RailItem, railTitle: string) => {
     onRailItemPress?.(railItem, railTitle);
-  };
+  }, [onRailItemPress]);
 
   return (
     <SpatialRail
@@ -35,6 +34,6 @@ const RailRenderer: React.FC<RailRendererProps> = ({
       onItemPress={handleItemPress}
     />
   );
-};
+});
 
 export default RailRenderer;

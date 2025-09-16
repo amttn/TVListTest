@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
 import { ListItemData, RailItem } from '../../shared/types/listTypes';
@@ -14,18 +14,18 @@ interface SpatialNavigationListProps {
   onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
 }
 
-const SpatialNavigationList: React.FC<SpatialNavigationListProps> = ({
+const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo(({
   data,
   onRailItemPress,
 }) => {
-  const renderItem = ({ item, index }: { item: unknown; index: number }) => (
+  const renderItem = useCallback(({ item, index }: { item: unknown; index: number }) => (
     <RailRenderer
       item={item}
       index={index}
       data={data}
       onRailItemPress={onRailItemPress}
     />
-  );
+  ), [data, onRailItemPress]);
 
   return (
     <View style={styles.listContainer}>
@@ -40,6 +40,6 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = ({
       />
     </View>
   );
-};
+});
 
 export default SpatialNavigationList;

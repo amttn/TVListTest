@@ -8,7 +8,7 @@ import { styles } from './styles';
 
 'use memo';
 
-const SpatialRailItem: React.FC<SpatialRailItemProps> = ({
+const SpatialRailItem: React.FC<SpatialRailItemProps> = React.memo(({
   item,
   index,
   orientation,
@@ -43,6 +43,6 @@ const SpatialRailItem: React.FC<SpatialRailItemProps> = ({
       )}
     </SpatialNavigationNode>
   );
-};
+});
 
 export default SpatialRailItem;

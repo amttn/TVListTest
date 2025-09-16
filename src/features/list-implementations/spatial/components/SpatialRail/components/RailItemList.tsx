@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
 import { RailItem, RailOrientation } from '../../../../shared/types/listTypes';
@@ -15,14 +15,14 @@ interface RailItemListProps {
   onItemPress: (item: RailItem) => void;
 }
 
-const RailItemList: React.FC<RailItemListProps> = ({
+const RailItemList: React.FC<RailItemListProps> = React.memo(({
   items,
   orientation,
   onItemPress,
 }) => {
-  const itemSizeCalculator = getItemSizeCalculator(orientation);
+  const itemSizeCalculator = useMemo(() => getItemSizeCalculator(orientation), [orientation]);
 
-  const renderItem = ({ item, index }: { item: RailItem; index: number }) => (
+  const renderItem = useCallback(({ item, index }: { item: RailItem; index: number }) => (
     <SpatialRailItem
       item={item}
       index={index}
@@ -31,7 +31,7 @@ const RailItemList: React.FC<RailItemListProps> = ({
       isLast={index === items.length - 1}
       onPress={onItemPress}
     />
-  );
+  ), [orientation, items.length, onItemPress]);
 
   return (
     <View style={styles.listContainer}>
@@ -44,6 +44,6 @@ const RailItemList: React.FC<RailItemListProps> = ({
       />
     </View>
   );
-};
+});
 
 export default RailItemList;
