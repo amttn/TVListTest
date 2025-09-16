@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { tvNormalize } from '../../../shared';
+import { tvNormalize, useKeyPressDebouncer } from '../../../shared';
 
 'use memo';
 
 interface ExampleOption {
-  id: string;
   title: string;
   description: string;
   screen: string;
@@ -15,21 +14,18 @@ interface ExampleOption {
 
 const examples: ExampleOption[] = [
   {
-    id: 'flatlist',
     title: 'FlatList Example',
     description: 'Standard React Native FlatList with TV optimizations',
     screen: 'FlatList',
     color: '#2196F3',
   },
   {
-    id: 'flashlist',
     title: 'FlashList Example',
     description: 'High-performance FlashList by Shopify',
     screen: 'FlashList',
     color: '#FF9800',
   },
   {
-    id: 'spatial',
     title: 'Spatial Navigation',
     description: 'Advanced TV navigation with react-tv-space-navigation',
     screen: 'Spatial',
@@ -40,9 +36,13 @@ const examples: ExampleOption[] = [
 const HomeScreen: React.FC = () => {
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
   const navigation = useNavigation();
+  
+  // Initialize key press debouncer for TV remote
+  useKeyPressDebouncer({
+    debounceTimeInMs: 150,
+  });
 
   const handlePress = (screen: string) => {
-    console.log(`[HOME] Navigating to ${screen}`);
     navigation.navigate(screen as never);
   };
 
@@ -60,43 +60,54 @@ const HomeScreen: React.FC = () => {
       </View>
       
       <View style={styles.examplesContainer}>
-        {examples.map((example, index) => (
-          <Pressable
-            key={example.id}
-            style={({ pressed }) => [
-              styles.exampleCard,
-              (focusedIndex === index) && styles.exampleCardFocused,
-              pressed && styles.exampleCardPressed,
-            ]}
-            onPress={() => handlePress(example.screen)}
-            onFocus={() => handleFocus(index)}
-            onBlur={() => {}}
-            focusable={true}
-            accessible={true}
-            accessibilityRole="button"
-            accessibilityLabel={`Navigate to ${example.title}`}
-            accessibilityHint={example.description}
-          >
-            <View style={[styles.colorIndicator, { backgroundColor: example.color }]} />
-            <View style={styles.exampleContent}>
-              <Text style={styles.exampleTitle}>{example.title}</Text>
-              <Text style={styles.exampleDescription}>{example.description}</Text>
-            </View>
-            <Text style={styles.arrowIndicator}>→</Text>
-          </Pressable>
-        ))}
-      </View>
-      
-      <View style={styles.infoSection}>
-        <Text style={styles.infoTitle}>About This App</Text>
-        <Text style={styles.infoText}>
-          This application demonstrates different list implementation approaches for Android TV, 
-          including performance optimizations, focus management, and spatial navigation patterns.
-        </Text>
+        {examples.map((example, index) => {
+          const isFocused = focusedIndex === index;
+          
+          return (
+            <Pressable
+              key={example.screen}
+              style={({ pressed }) => [
+                styles.exampleCard,
+                isFocused && [
+                  styles.exampleCardFocused,
+                  { borderColor: example.color }
+                ],
+                pressed && styles.exampleCardPressed,
+              ]}
+              onPress={() => handlePress(example.screen)}
+              onFocus={() => handleFocus(index)}
+              focusable={true}
+              accessible={true}
+              accessibilityRole="button"
+              accessibilityLabel={example.title}
+            >
+              <View style={[
+                styles.colorIndicator, 
+                { backgroundColor: example.color },
+              ]} />
+              
+              <View style={styles.exampleContent}>
+                <Text style={styles.exampleTitle}>
+                  {example.title}
+                </Text>
+                <Text style={styles.exampleDescription}>
+                  {example.description}
+                </Text>
+              </View>
+              
+              <Text style={[
+                styles.arrowIndicator,
+                { color: example.color },
+              ]}>
+                →
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
       
       <Text style={styles.instructions}>
-        Use your TV remote to navigate between examples
+        Use your TV remote to navigate • ↑↓ Navigate • ✓ Select
       </Text>
     </View>
   );
@@ -127,7 +138,7 @@ const styles = StyleSheet.create({
     maxWidth: tvNormalize(800),
   },
   examplesContainer: {
-    marginBottom: tvNormalize(40),
+    marginBottom: tvNormalize(60),
     gap: tvNormalize(20),
   },
   exampleCard: {
@@ -140,14 +151,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   exampleCardFocused: {
-    borderColor: '#4CAF50',
-    borderWidth: tvNormalize(3),
-    backgroundColor: '#1e1e1e',
-    transform: [{ scale: 1.02 }],
+    borderWidth: tvNormalize(4),
+    backgroundColor: '#252525',
   },
   exampleCardPressed: {
     opacity: 0.8,
-    transform: [{ scale: 0.98 }],
   },
   colorIndicator: {
     width: tvNormalize(8),
@@ -174,25 +182,8 @@ const styles = StyleSheet.create({
     color: '#4CAF50',
     marginLeft: tvNormalize(24),
   },
-  infoSection: {
-    backgroundColor: '#1a1a1a',
-    borderRadius: tvNormalize(12),
-    padding: tvNormalize(24),
-    marginBottom: tvNormalize(40),
-  },
-  infoTitle: {
-    fontSize: tvNormalize(20),
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginBottom: tvNormalize(12),
-  },
-  infoText: {
-    fontSize: tvNormalize(16),
-    color: '#CCCCCC',
-    lineHeight: tvNormalize(22),
-  },
   instructions: {
-    fontSize: tvNormalize(18),
+    fontSize: tvNormalize(16),
     color: '#888888',
     textAlign: 'center',
     fontStyle: 'italic',
