@@ -27,12 +27,20 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo((
 
   /**
    * Updates rail opacities based on current focus position
-   * Adapts AstroGO's performance optimization strategy
+   * Optimized to only update 7 rails (-3, current, +3) for better performance
    */
   const updateRailOpacities = useCallback((verticalIndex: number, isScrolling: boolean) => {
-    data.forEach((rail: ListItemData, index: number) => {
-      let railNewOpacity: number = 1;
+    // Define the range of rails to update (-3 to +3)
+    const startIndex = Math.max(0, verticalIndex - 3);
+    const endIndex = Math.min(data.length - 1, verticalIndex + 3);
+    
+    // Update only the rails in the visible range
+    for (let index = startIndex; index <= endIndex; index++) {
+      const rail = data[index];
+      if (!rail) continue;
 
+      let railNewOpacity: number = 1;
+      
       if (isScrolling) {
         // During scrolling: show 7 rails (3 before + current + 3 after)
         railNewOpacity = index >= verticalIndex - 3 && index <= verticalIndex + 3 ? 1 : 0;
@@ -48,7 +56,7 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo((
         const duration = isScrolling ? 200 : 400;
         railRef.animateOpacity(railNewOpacity, duration);
       }
-    });
+    }
   }, [data]);
 
   // Debounced version for smooth transitions
@@ -119,6 +127,7 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo((
         itemSize={itemSizeCalculator}
         additionalItemsRendered={100}
         nbMaxOfItems={100}
+        scrollDuration={250}
       />
     </View>
   );

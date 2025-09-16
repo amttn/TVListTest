@@ -15,7 +15,7 @@ const CustomSpatialNavigation: React.FC<CustomSpatialNavProps> = React.memo(({
   const spatialData = data || defaultData;
 
   useKeyPressDebouncer({
-    debounceTimeInMs: 100,
+    debounceTimeInMs: 250,
   });
 
   const handleRailItemPress = (verticalIndex: number, horizontalIndex: number) => {
