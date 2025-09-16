@@ -3,7 +3,9 @@ import { RailItem } from '../../../../shared/types/listTypes';
 
 interface FocusHandlersConfig {
   item: RailItem;
-  onPress: (item: RailItem) => void;
+  onPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onFocus: (verticalIndex: number, horizontalIndex: number) => void;
+  onBlur: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 /**
@@ -11,18 +13,20 @@ interface FocusHandlersConfig {
  * @param config - Configuration object with item and press handler
  * @returns Object with focus, blur, and press handlers
  */
-export const useFocusHandlers = ({ item, onPress }: FocusHandlersConfig) => {
+export const useFocusHandlers = ({ item, onPress, onFocus, onBlur }: FocusHandlersConfig) => {
   const handlePress = useCallback(() => {
-    onPress(item);
+    onPress(item.verticalIndex, item.horizontalIndex);
   }, [item, onPress]);
 
   const handleFocus = useCallback(() => {
     // Focus handling logic can be added here if needed
-  }, []);
+    onFocus(item.verticalIndex, item.horizontalIndex);
+  }, [item, onFocus]);
 
   const handleBlur = useCallback(() => {
     // Blur handling logic can be added here if needed
-  }, []);
+    onBlur(item.verticalIndex, item.horizontalIndex);
+  }, [item, onBlur]);
 
   return {
     handlePress,

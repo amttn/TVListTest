@@ -16,10 +16,8 @@ class RemoteControlManager implements RemoteControlManagerInterface {
   }
 
   private initialize = () => {
-    console.log('initialize');
     // Initialize KeyEvent listener for React Native
     this.keyEventSubscription = KeyEvent.onKeyDownListener((keyEvent: { keyCode: number }) => {
-      console.log('keyEvent', keyEvent);
       this.handleKeyDown(keyEvent);
     });
 

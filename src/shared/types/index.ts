@@ -20,16 +20,17 @@ export interface RailItemProps {
   isFirst: boolean;
   isLast: boolean;
   isFocused: boolean;
-  onPress: (item: RailItem) => void;
-  onFocus: (itemId: string) => void;
-  onBlur: () => void;
+  onPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onFocus: (verticalIndex: number, horizontalIndex: number) => void;
+  onBlur: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 export interface RailProps {
   title: string;
   items: RailItem[];
   orientation: RailOrientation;
-  onItemPress: (item: RailItem, railTitle: string) => void;
+  onItemPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemFocus: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 export interface CustomFlatListProps {
@@ -39,23 +40,30 @@ export interface CustomFlatListProps {
 
 export interface CustomFlashListProps {
   data?: ListItemData[];
-  onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
+  onRailItemPress?: (verticalIndex: number, horizontalIndex: number) => void;
+  onRailItemFocus?: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 export interface CustomSpatialNavProps {
   data?: ListItemData[];
-  onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
+  onRailItemPress?: (verticalIndex: number, horizontalIndex: number) => void;
+  onRailItemFocus?: (verticalIndex: number, horizontalIndex: number) => void;
+  onRailItemBlur?: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 export interface SpatialRailProps {
   title: string;
   items: RailItem[];
   orientation: RailOrientation;
-  onItemPress: (item: RailItem, railTitle: string) => void;
+  onItemPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemFocus: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemBlur: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 export interface SpatialRailItemProps {
   item: RailItem;
   orientation: RailOrientation;
-  onPress: (item: RailItem) => void;
+  onPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onFocus: (verticalIndex: number, horizontalIndex: number) => void;
+  onBlur: (verticalIndex: number, horizontalIndex: number) => void;
 }

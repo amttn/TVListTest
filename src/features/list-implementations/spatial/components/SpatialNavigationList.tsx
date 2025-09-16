@@ -1,39 +1,113 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
-import { ListItemData, RailItem } from '../../shared/types/listTypes';
-import { SPATIAL_CONFIG } from '../../../../shared/constants';
+import { useDebouncedCallback } from 'use-debounce';
+import { ListItemData } from '../../shared/types/listTypes';
 import { itemSizeCalculator } from '../utils/itemSizeCalculator';
-import SpatialRail from './SpatialRail';
+import SpatialRail, { SpatialRailRef } from './SpatialRail';
 import { styles } from './styles';
 
 'use memo';
 
 interface SpatialNavigationListProps {
   data: ListItemData[];
-  onRailItemPress?: (railItem: RailItem, railTitle: string) => void;
+  onItemPress?: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemFocus?: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemBlur?: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo(({
   data,
-  onRailItemPress,
+  onItemPress,
+  onItemFocus,
+  onItemBlur,
 }) => {
-  const handleItemPress = useCallback((railItem: RailItem, railTitle: string) => {
-    onRailItemPress?.(railItem, railTitle);
-  }, [onRailItemPress]);
+  const railRefs = useRef<{ [key: string]: SpatialRailRef }>({});
+  const lastFocusedRailIndex = useRef<number>(-1);
 
-  const renderItem = useCallback(({ item }: { item: unknown; index: number }) => {
+  /**
+   * Updates rail opacities based on current focus position
+   * Adapts AstroGO's performance optimization strategy
+   */
+  const updateRailOpacities = useCallback((verticalIndex: number, isScrolling: boolean) => {
+    data.forEach((rail: ListItemData, index: number) => {
+      let railNewOpacity: number = 1;
+
+      if (isScrolling) {
+        // During scrolling: show 7 rails (3 before + current + 3 after)
+        railNewOpacity = index >= verticalIndex - 3 && index <= verticalIndex + 3 ? 1 : 0;
+      } else {
+        // When stopped: show 4 rails (current + 3 after)
+        railNewOpacity = index >= verticalIndex && index <= verticalIndex + 3 ? 1 : 0;
+      }
+
+      const railKey = `rail-${rail.id}`;
+      const railRef = railRefs.current[railKey];
+
+      if (railRef && railRef.animateOpacity) {
+        const duration = isScrolling ? 200 : 400;
+        railRef.animateOpacity(railNewOpacity, duration);
+      }
+    });
+  }, [data]);
+
+  // Debounced version for smooth transitions
+  const debouncedUpdateRailOpacities = useDebouncedCallback(updateRailOpacities, 500);
+
+  /**
+   * Handles focus changes and triggers opacity updates
+   */
+  const onFocusChanged = useCallback((verticalIndex: number, horizontalIndex: number) => {
+    if (lastFocusedRailIndex.current !== verticalIndex) {
+      lastFocusedRailIndex.current = verticalIndex;
+
+      // Cancel any pending debounced calls
+      debouncedUpdateRailOpacities.cancel();
+
+      // Immediate update for scrolling state
+      updateRailOpacities(verticalIndex, true);
+
+      // Debounced update for final state
+      debouncedUpdateRailOpacities(verticalIndex, false);
+    }
+  }, [updateRailOpacities, debouncedUpdateRailOpacities]);
+
+
+  const handleItemPress = useCallback((verticalIndex: number, horizontalIndex: number) => {
+    onItemPress?.(verticalIndex, horizontalIndex);
+  }, [onItemPress]);
+
+  const handleItemFocus = useCallback((verticalIndex: number, horizontalIndex: number) => {
+    onItemFocus?.(verticalIndex, horizontalIndex);
+    onFocusChanged(verticalIndex, horizontalIndex);
+  }, [onItemFocus, onFocusChanged]);
+
+  const handleItemBlur = useCallback((verticalIndex: number, horizontalIndex: number) => {
+    onItemBlur?.(verticalIndex, horizontalIndex);
+  }, [onItemBlur]);
+
+  const renderItem = useCallback(({ item, index }: { item: unknown; index: number }) => {
     const railData = item as ListItemData;
-    
+    const railKey = `rail-${railData.id}`;
+
     return (
       <SpatialRail
+        ref={(ref: SpatialRailRef | null) => {
+          if (ref) {
+            railRefs.current[railKey] = ref;
+          } else {
+            delete railRefs.current[railKey];
+          }
+        }}
         title={railData.title}
         items={railData.railItems}
         orientation={railData.orientation}
+        onItemFocus={handleItemFocus}
         onItemPress={handleItemPress}
+        onItemBlur={handleItemBlur}
       />
     );
-  }, [handleItemPress]);
+  }, [handleItemPress, handleItemFocus, handleItemBlur]);
 
   return (
     <View style={styles.listContainer}>

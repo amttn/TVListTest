@@ -12,9 +12,11 @@ const SpatialRailItem: React.FC<SpatialRailItemProps> = React.memo(({
   item,
   orientation,
   onPress,
+  onFocus,
+  onBlur,
 }) => {
+  const { handlePress, handleFocus, handleBlur } = useFocusHandlers({ item, onPress, onFocus, onBlur });
   const isLandscape = orientation === 'landscape';
-  const { handlePress, handleFocus, handleBlur } = useFocusHandlers({ item, onPress });
 
   return (
     <SpatialNavigationNode

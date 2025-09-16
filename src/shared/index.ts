@@ -2,7 +2,7 @@
 export * from './types';
 
 // Utils
-export { tvNormalize } from './utils/tvNormalize';
+export { tvNormalize, Logger } from './utils';
 export { default as screenDimensions } from './utils/screenDimensions';
 
 // Hooks

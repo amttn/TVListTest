@@ -2,7 +2,6 @@ import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
 import { RailItem, RailOrientation } from '../../../../shared/types/listTypes';
-import { SPATIAL_CONFIG } from '../../../../../../shared/constants';
 import { getItemSizeCalculator } from '../utils/itemSizeCalculator';
 import SpatialRailItem from '../../SpatialRailItem';
 import { styles } from '../styles';
@@ -12,13 +11,17 @@ import { styles } from '../styles';
 interface RailItemListProps {
   items: RailItem[];
   orientation: RailOrientation;
-  onItemPress: (item: RailItem) => void;
+  onItemPress: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemFocus: (verticalIndex: number, horizontalIndex: number) => void;
+  onItemBlur: (verticalIndex: number, horizontalIndex: number) => void;
 }
 
 const RailItemList: React.FC<RailItemListProps> = React.memo(({
   items,
   orientation,
   onItemPress,
+  onItemFocus,
+  onItemBlur,
 }) => {
   const itemSizeCalculator = useMemo(() => getItemSizeCalculator(orientation), [orientation]);
 
@@ -27,8 +30,10 @@ const RailItemList: React.FC<RailItemListProps> = React.memo(({
       item={item}
       orientation={orientation}
       onPress={onItemPress}
+      onFocus={onItemFocus}
+      onBlur={onItemBlur}
     />
-  ), [orientation, onItemPress]);
+  ), [orientation, onItemPress, onItemFocus, onItemBlur]);
 
   return (
     <View style={styles.listContainer}>

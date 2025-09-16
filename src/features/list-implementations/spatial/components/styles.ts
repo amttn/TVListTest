@@ -28,6 +28,7 @@ export const styles = StyleSheet.create({
   list: {
     width: screenDimensions.width,
     height: screenDimensions.height,
+    paddingTop: tvNormalize(500),
   },
   listContainer: {
     width: screenDimensions.width,

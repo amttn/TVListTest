@@ -73,6 +73,8 @@ export const generateRailItems = (railIndex: number, orientation: RailOrientatio
       id: `spatial-rail-${railIndex}-item-${i + 1}`,
       title: `TV Content ${i + 1}`,
       imageUrl: `${allImageUrls[imageIndex]}&sig=sp-${uniqueId}`,
+      verticalIndex: railIndex - 1,
+      horizontalIndex: i,
     });
   }
   return railItems;
