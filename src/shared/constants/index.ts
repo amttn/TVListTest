@@ -28,7 +28,7 @@ export const FLASHLIST_CONFIG = {
 
 // Spatial Navigation Configuration
 export const SPATIAL_CONFIG = {
-  SCROLL_DURATION: 1000, // Animation duration for spatial navigation scrolling
+  SCROLL_DURATION: 300, // Animation duration for spatial navigation scrolling
   OFFSET_FROM_START: tvNormalize(120), // Offset to keep focused item visible (matches paddingLeft)
   FOCUS_ANIMATION_DURATION: 200, // Duration for focus animations
   BORDER_WIDTH: tvNormalize(3), // Focus border width

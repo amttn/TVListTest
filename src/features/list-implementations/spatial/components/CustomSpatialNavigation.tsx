@@ -1,21 +1,21 @@
 import React from 'react';
-import { generateDefaultData } from '../../shared/data/dataGenerator';
+import { generateSpatialData } from '../data/dataGenerator';
 import { CustomSpatialNavProps } from '../../shared/types/listTypes';
 import SpatialNavigationProvider from '../providers/SpatialNavigationProvider';
 import SpatialNavigationList from './SpatialNavigationList';
-import { useKeyPressDebouncer } from '../../../../shared';
+import { useKeyPressDebouncer } from '../../../../shared/hooks/useKeyPressDebouncer';
 
 'use memo';
 
-const defaultData = generateDefaultData();
+const defaultData = generateSpatialData();
 
 const CustomSpatialNavigation: React.FC<CustomSpatialNavProps> = ({
   data = defaultData,
   onRailItemPress
 }) => {
-  // Initialize key press debouncer with spatial navigation optimized settings
+
   useKeyPressDebouncer({
-    debounceTimeInMs: 300,
+    debounceTimeInMs: 100,
   });
 
   return (

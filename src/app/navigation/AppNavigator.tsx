@@ -1,9 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { HomeScreen } from '../../features/home';
-import { FlatListScreen } from '../../features/list-implementations/flatlist';
-import { FlashListScreen } from '../../features/list-implementations/flashlist';
 import { SpatialScreen } from '../../features/list-implementations/spatial';
 
 'use memo';
@@ -17,19 +14,8 @@ const AppNavigator: React.FC = () => {
         screenOptions={{
           headerShown: false,
         }}
+        initialRouteName="Spatial"
       >
-        <Stack.Screen
-          name="Home"
-          component={HomeScreen}
-        />
-        <Stack.Screen
-          name="FlatList"
-          component={FlatListScreen}
-        />
-        <Stack.Screen
-          name="FlashList"
-          component={FlashListScreen}
-        />
         <Stack.Screen
           name="Spatial"
           component={SpatialScreen}

@@ -41,7 +41,6 @@ const RailItemList: React.FC<RailItemListProps> = ({
         itemSize={itemSizeCalculator}
         orientation="horizontal"
         scrollBehavior="stick-to-start"
-        scrollDuration={SPATIAL_CONFIG.SCROLL_DURATION}
       />
     </View>
   );

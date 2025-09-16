@@ -12,16 +12,7 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   focused: {
-    // Enhanced focus with scale and elevation
-    transform: [{ scale: 1.05 }],
-    elevation: tvNormalize(8),
-    shadowColor: '#00FF00',
-    shadowOffset: {
-      width: 0,
-      height: tvNormalize(4),
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: tvNormalize(8),
+    // Focus styling without scale - border only
   },
   active: {
     // Subtle active state when parent rail is active

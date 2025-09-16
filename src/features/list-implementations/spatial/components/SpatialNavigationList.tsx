@@ -34,7 +34,6 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = ({
         renderItem={renderItem}
         style={styles.list}
         orientation="vertical"
-        scrollDuration={SPATIAL_CONFIG.SCROLL_DURATION}
         itemSize={itemSizeCalculator}
         additionalItemsRendered={100}
         nbMaxOfItems={100}
