@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationVirtualizedList } from 'react-tv-space-navigation';
 import { useDebouncedCallback } from 'use-debounce';
@@ -6,6 +6,7 @@ import { ListItemData } from '../../shared/types/listTypes';
 import { itemSizeCalculator } from '../utils/itemSizeCalculator';
 import SpatialRail, { SpatialRailRef } from './SpatialRail';
 import { styles } from './styles';
+import { tvNormalize } from '../../../../shared';
 
 'use memo';
 
@@ -129,6 +130,10 @@ const SpatialNavigationList: React.FC<SpatialNavigationListProps> = React.memo((
         nbMaxOfItems={100}
         scrollDuration={250}
       />
+      <View style={styles.globalFocusOverlay}>
+          <View style={styles.globalFocusBorder} />
+          <View style={styles.globalFocusGlow} />
+        </View>
     </View>
   );
 });

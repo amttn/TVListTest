@@ -34,4 +34,32 @@ export const styles = StyleSheet.create({
     width: screenDimensions.width,
     height: screenDimensions.height,
   },
+  globalFocusOverlay: {
+    position: 'absolute',
+    top: tvNormalize(550), // 500px from top as requested
+    left: tvNormalize(120), // 120px from left as requested
+    width: tvNormalize(411), // Match landscape image width
+    height: tvNormalize(231), // Match landscape image height
+    pointerEvents: 'none',
+  },
+  globalFocusBorder: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderWidth: tvNormalize(3),
+    borderColor: '#00FF00',
+    borderRadius: tvNormalize(12),
+  },
+  globalFocusGlow: {
+    position: 'absolute',
+    top: -tvNormalize(2),
+    left: -tvNormalize(2),
+    right: -tvNormalize(2),
+    bottom: -tvNormalize(2),
+    borderWidth: tvNormalize(1),
+    borderColor: 'rgba(0, 255, 0, 0.5)',
+    borderRadius: tvNormalize(14),
+  },
 });

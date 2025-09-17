@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { SpatialNavigationNode } from 'react-tv-space-navigation';
 import { SpatialRailItemProps } from '../../../shared/types/listTypes';
-import { FocusIndicator, RailImage } from './components';
+import { RailImage } from './components';
 import { useFocusHandlers } from './hooks/useFocusHandlers';
 import { styles } from './styles';
 
@@ -37,7 +37,6 @@ const SpatialRailItem: React.FC<SpatialRailItemProps> = React.memo(({
             orientation={orientation}
             isFocused={isFocused}
           />
-          <FocusIndicator isFocused={isFocused} />
         </View>
       )}
     </SpatialNavigationNode>
