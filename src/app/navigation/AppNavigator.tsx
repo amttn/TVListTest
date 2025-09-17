@@ -2,6 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { SpatialScreen } from '../../features/list-implementations/spatial';
+import { LeanbackScreen } from '../../features/list-implementations/leanback';
 
 'use memo';
 
@@ -14,8 +15,12 @@ const AppNavigator: React.FC = () => {
         screenOptions={{
           headerShown: false,
         }}
-        initialRouteName="Spatial"
+        initialRouteName="Leanback"
       >
+        <Stack.Screen
+          name="Leanback"
+          component={LeanbackScreen}
+        />
         <Stack.Screen
           name="Spatial"
           component={SpatialScreen}

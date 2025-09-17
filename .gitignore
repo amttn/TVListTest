@@ -1,5 +1,8 @@
 # React Native
 
+# Local Node.js binary for Android Studio builds
+scripts/node
+
 # OSX
 #
 .DS_Store
